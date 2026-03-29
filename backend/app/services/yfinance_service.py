@@ -351,3 +351,74 @@ def search_tickers(query: str) -> list[dict]:
         ]
     except Exception:
         return []
+
+
+# Labels for the ticker bar
+_INDEX_TICKERS: list[tuple[str, str]] = [
+    ("^GSPC",  "S&P 500"),
+    ("^IXIC",  "NASDAQ"),
+    ("^DJI",   "DOW"),
+    ("^RUT",   "RUSSELL 2K"),
+    ("^VIX",   "VIX"),
+]
+
+
+def get_ticker_bar_data() -> tuple[list[dict], list[dict]]:
+    """Return (indices, sectors) lists sorted by change_pct descending."""
+    # ── Indices ──────────────────────────────────────────────────────────────
+    idx_symbols = [t[0] for t in _INDEX_TICKERS]
+    idx_label   = {t[0]: t[1] for t in _INDEX_TICKERS}
+
+    all_symbols = idx_symbols + list(SECTOR_ETFS.keys())
+    data = yf.download(
+        all_symbols,
+        period="5d",
+        interval="1d",
+        auto_adjust=True,
+        progress=False,
+    )
+    close = data["Close"]
+
+    indices: list[dict] = []
+    for sym in idx_symbols:
+        try:
+            series = close[sym].dropna()
+            if len(series) < 2:
+                continue
+            prev  = float(series.iloc[-2])
+            last  = float(series.iloc[-1])
+            chg   = round(last - prev, 2)
+            pct   = _pct_change(prev, last)
+            indices.append({
+                "label":      idx_label[sym],
+                "value":      round(last, 2),
+                "change_abs": chg,
+                "change_pct": pct,
+            })
+        except Exception:
+            continue
+
+    # Sort: largest gainers first. VIX rising = fear (negative for markets),
+    # so sort by change_pct descending across the whole list.
+    indices.sort(key=lambda x: x["change_pct"], reverse=True)
+
+    # ── Sectors ──────────────────────────────────────────────────────────────
+    sectors: list[dict] = []
+    for sym, name in SECTOR_ETFS.items():
+        try:
+            series = close[sym].dropna()
+            if len(series) < 2:
+                continue
+            prev = float(series.iloc[-2])
+            last = float(series.iloc[-1])
+            sectors.append({
+                "label":      name,
+                "ticker":     sym,
+                "value":      round(last, 2),
+                "change_pct": _pct_change(prev, last),
+            })
+        except Exception:
+            continue
+
+    sectors.sort(key=lambda x: x["change_pct"], reverse=True)
+    return indices, sectors

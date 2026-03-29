@@ -36,3 +36,10 @@ Thumbs.db
 *.log
 dist/
 build/
+
+# Build artifacts
+*.tsbuildinfo
+/.dist/
+
+# Root-level stale lockfile (no root package.json exists)
+/package-lock.json

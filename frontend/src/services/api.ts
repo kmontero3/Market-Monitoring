@@ -2,6 +2,7 @@ import axios from 'axios';
 import type {
   AnalystData,
   EarningsSurprise,
+  FinancialStatements,
   InsiderTransaction,
   MarketOverview,
   NewsItem,
@@ -12,6 +13,7 @@ import type {
   SectorPerformance,
   StockSummary,
   Technicals,
+  TickerBarData,
   YieldsData,
   YieldSpreadData,
 } from '../types';
@@ -28,6 +30,9 @@ export const marketApi = {
 
   getSectors: (timeframe = '1d'): Promise<SectorPerformance[]> =>
     api.get('/api/market/sectors', { params: { timeframe } }).then((r) => r.data),
+
+  getTickerBar: (): Promise<TickerBarData> =>
+    api.get('/api/market/ticker-bar').then((r) => r.data),
 };
 
 // ── Economic ──────────────────────────────────────────────────────────────────
@@ -73,6 +78,9 @@ export const stockApi = {
 
   getOptions: (ticker: string): Promise<OptionsData> =>
     api.get(`/api/stocks/${ticker}/options`).then((r) => r.data),
+
+  getFinancials: (ticker: string): Promise<FinancialStatements> =>
+    api.get(`/api/stocks/${ticker}/financials`).then((r) => r.data),
 
   search: (q: string): Promise<SearchResult[]> =>
     api.get('/api/search', { params: { q } }).then((r) => r.data),

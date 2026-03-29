@@ -29,7 +29,7 @@ export function InsiderFeed({ data, isLoading, isError }: Props) {
       )}
 
       {data && data.length > 0 && (
-        <ul className="divide-y divide-slate-700/30">
+        <ul className="divide-y divide-slate-700/30 max-h-[360px] overflow-y-auto">
           {data.map((t, i) => (
             <li key={i} className="flex items-center gap-3 px-4 py-2.5">
               <span

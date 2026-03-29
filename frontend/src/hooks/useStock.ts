@@ -87,3 +87,13 @@ export function useStockOptions(ticker: string) {
     retry: 2,
   });
 }
+
+export function useStockFinancials(ticker: string) {
+  return useQuery({
+    queryKey: ['stock', ticker, 'financials'],
+    queryFn: () => stockApi.getFinancials(ticker),
+    staleTime: 11 * 60 * 60 * 1000, // 11 hours — just under 12hr EDGAR cache
+    enabled: !!ticker,
+    retry: 1, // EDGAR can be slow; only retry once
+  });
+}

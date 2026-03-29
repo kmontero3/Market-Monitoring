@@ -22,7 +22,8 @@ export function EarningsTable({ data, isLoading, isError }: Props) {
       )}
 
       {data && data.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className="max-h-[360px] overflow-y-auto">
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-700/60 text-left text-xs text-slate-500">
@@ -69,6 +70,7 @@ export function EarningsTable({ data, isLoading, isError }: Props) {
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

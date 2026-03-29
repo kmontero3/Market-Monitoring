@@ -2,13 +2,14 @@ import re
 
 from fastapi import APIRouter, HTTPException, Query
 
-from app.cache import FUNDAMENTAL_CACHE, NEWS_CACHE, STOCK_CACHE
+from app.cache import EDGAR_CACHE, FUNDAMENTAL_CACHE, NEWS_CACHE, STOCK_CACHE
 from app.services.finnhub_service import (
     get_analyst_ratings,
     get_company_news,
     get_earnings_surprises,
     get_insider_transactions,
 )
+from app.services.edgar_service import get_three_statement_model
 from app.services.yfinance_service import (
     get_stock_ohlcv,
     get_stock_options,
@@ -163,5 +164,21 @@ def search(q: str = Query(..., min_length=1, max_length=50)):
     q = q.strip()
     try:
         return search_tickers(q)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/stocks/{ticker}/financials")
+def stock_financials(ticker: str):
+    ticker = _validate_ticker(ticker)
+    key = f"financials:{ticker}"
+    if key in EDGAR_CACHE:
+        return EDGAR_CACHE[key]
+    try:
+        result = get_three_statement_model(ticker)
+        EDGAR_CACHE[key] = result
+        return result
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

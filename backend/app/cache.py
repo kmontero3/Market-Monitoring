@@ -17,3 +17,6 @@ FUNDAMENTAL_CACHE: TTLCache = TTLCache(maxsize=500, ttl=14400)
 
 # News — 30 minutes
 NEWS_CACHE: TTLCache = TTLCache(maxsize=500, ttl=1800)
+
+# SEC EDGAR financial statements — 12 hours (quarterly filing cadence)
+EDGAR_CACHE: TTLCache = TTLCache(maxsize=200, ttl=43200)

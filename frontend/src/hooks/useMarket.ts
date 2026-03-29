@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { marketApi, economicApi } from '../services/api';
+import type { TickerBarData } from '../types';
 
 export function useMarketOverview() {
   return useQuery({
@@ -46,6 +47,16 @@ export function usePCE() {
     queryKey: ['economic', 'pce'],
     queryFn: economicApi.getPCE,
     staleTime: 5 * 60 * 60 * 1000,
+    retry: 2,
+  });
+}
+
+export function useTickerBar() {
+  return useQuery<TickerBarData>({
+    queryKey: ['market', 'ticker-bar'],
+    queryFn: marketApi.getTickerBar,
+    staleTime: 4 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
     retry: 2,
   });
 }

@@ -6,6 +6,7 @@ interface Props {
   data?: NewsItem[];
   isLoading: boolean;
   isError: boolean;
+  bare?: boolean;
 }
 
 function timeAgo(unixSec: number) {
@@ -15,13 +16,9 @@ function timeAgo(unixSec: number) {
   return `${Math.floor(diff / 86400)}d ago`;
 }
 
-export function NewsFeed({ data, isLoading, isError }: Props) {
-  return (
-    <div className="rounded-lg border border-slate-700 bg-slate-800">
-      <div className="border-b border-slate-700 px-4 py-3">
-        <h2 className="text-sm font-semibold text-slate-200">News</h2>
-      </div>
-
+export function NewsFeed({ data, isLoading, isError, bare }: Props) {
+  const body = (
+    <>
       {isLoading && <div className="p-4"><CardSkeleton rows={5} /></div>}
       {isError && <p className="p-4 text-sm text-red-400">Failed to load news</p>}
       {data && data.length === 0 && (
@@ -57,6 +54,17 @@ export function NewsFeed({ data, isLoading, isError }: Props) {
           ))}
         </ul>
       )}
+    </>
+  );
+
+  if (bare) return <div>{body}</div>;
+
+  return (
+    <div className="rounded-lg border border-slate-700 bg-slate-800">
+      <div className="border-b border-slate-700 px-4 py-3">
+        <h2 className="text-sm font-semibold text-slate-200">News</h2>
+      </div>
+      {body}
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import clsx from 'clsx';
-import { TrendingUp, TrendingDown, ArrowLeft } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { TrendingUp, TrendingDown } from 'lucide-react';
 import type { StockSummary } from '../../types';
 import { CardSkeleton } from '../shared/LoadingSpinner';
 
@@ -21,18 +20,10 @@ function fmtVol(n: number) {
 }
 
 export function StockHeader({ data, isLoading, isError }: Props) {
-  const navigate = useNavigate();
   const pos = data ? data.change_pct >= 0 : true;
 
   return (
     <div className="rounded-lg border border-slate-700 bg-slate-800 px-5 py-4">
-      <button
-        onClick={() => navigate(-1)}
-        className="mb-3 flex items-center gap-1 text-xs text-slate-500 hover:text-slate-300"
-      >
-        <ArrowLeft className="h-3 w-3" />
-        Back
-      </button>
 
       {isLoading && <CardSkeleton rows={2} />}
       {isError && <p className="text-sm text-red-400">Failed to load stock data</p>}

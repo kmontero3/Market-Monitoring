@@ -6,4 +6,18 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test/setup.ts'],
+    server: {
+      deps: {
+        inline: [/@asamuzakjp\/css-color/, /@csstools\/.*/],
+      },
+    },
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+    },
+  },
 })

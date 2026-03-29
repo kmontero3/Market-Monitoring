@@ -155,3 +155,95 @@ export interface SearchResult {
   type: string;
   exchange: string;
 }
+
+// ── 3-Statement Model ─────────────────────────────────────────────────────────
+export type FinancialPeriodData = { [period: string]: number | null };
+
+export interface IncomeStatement {
+  revenue: FinancialPeriodData;
+  cost_of_revenue: FinancialPeriodData;
+  gross_profit: FinancialPeriodData;
+  research_and_development: FinancialPeriodData;
+  selling_general_admin: FinancialPeriodData;
+  operating_income: FinancialPeriodData;
+  ebitda: FinancialPeriodData;
+  interest_expense: FinancialPeriodData;
+  pretax_income: FinancialPeriodData;
+  income_tax: FinancialPeriodData;
+  net_income: FinancialPeriodData;
+  eps_basic: FinancialPeriodData;
+  eps_diluted: FinancialPeriodData;
+  shares_basic: FinancialPeriodData;
+  shares_diluted: FinancialPeriodData;
+}
+
+export interface BalanceSheet {
+  cash_and_equivalents: FinancialPeriodData;
+  accounts_receivable: FinancialPeriodData;
+  inventory: FinancialPeriodData;
+  current_assets: FinancialPeriodData;
+  property_plant_equipment: FinancialPeriodData;
+  goodwill: FinancialPeriodData;
+  total_assets: FinancialPeriodData;
+  accounts_payable: FinancialPeriodData;
+  current_liabilities: FinancialPeriodData;
+  long_term_debt: FinancialPeriodData;
+  total_liabilities: FinancialPeriodData;
+  retained_earnings: FinancialPeriodData;
+  shareholders_equity: FinancialPeriodData;
+}
+
+export interface CashFlowStatement {
+  operating_cash_flow: FinancialPeriodData;
+  depreciation_amortization: FinancialPeriodData;
+  stock_based_compensation: FinancialPeriodData;
+  capital_expenditures: FinancialPeriodData;
+  free_cash_flow: FinancialPeriodData;
+  investing_cash_flow: FinancialPeriodData;
+  financing_cash_flow: FinancialPeriodData;
+  net_change_in_cash: FinancialPeriodData;
+}
+
+export interface FinancialStatements {
+  ticker: string;
+  entity_name: string;
+  period_type: 'annual';
+  periods: string[];
+  income_statement: IncomeStatement;
+  balance_sheet: BalanceSheet;
+  cash_flow_statement: CashFlowStatement;
+  metadata: {
+    currency: string;
+    fiscal_year_end: string;
+    market_cap: number | null;
+    cik: string;
+  };
+}
+
+// ── Ticker Bar ────────────────────────────────────────────────────────────────
+export interface TickerBarIndex {
+  label: string;
+  value: number;
+  change_abs: number;
+  change_pct: number;
+}
+
+export interface TickerBarRate {
+  label: string;
+  value: number;
+  change_bps: number;
+  change_pct: number;
+}
+
+export interface TickerBarSector {
+  label: string;
+  ticker: string;
+  value: number;
+  change_pct: number;
+}
+
+export interface TickerBarData {
+  indices: TickerBarIndex[];
+  rates: TickerBarRate[];
+  sectors: TickerBarSector[];
+}

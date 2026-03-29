@@ -65,6 +65,7 @@ export function SectorTable() {
       )}
 
       {data && (
+        <div className="overflow-x-auto max-h-[440px] overflow-y-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-slate-700/60 text-left text-xs text-slate-500">
@@ -109,6 +110,7 @@ export function SectorTable() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

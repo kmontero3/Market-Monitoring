@@ -85,3 +85,38 @@ def get_pce() -> dict:
         "latest_date": pce_yoy_clean.index[-1].strftime("%Y-%m-%d") if not pce_yoy_clean.empty else None,
         "history": _series_to_list(pce_yoy_clean),
     }
+
+
+_RATE_SERIES: list[tuple[str, str]] = [
+    ("DGS2",  "2Y"),
+    ("DGS5",  "5Y"),
+    ("DGS10", "10Y"),
+    ("DGS30", "30Y"),
+]
+
+
+def get_rate_bar_data() -> list[dict]:
+    """Return current Treasury yields with daily bps change, sorted by change_bps descending."""
+    start = datetime.today() - timedelta(days=14)  # 14 days to guarantee 2 valid trading days
+    fred = _fred()
+
+    rates: list[dict] = []
+    for series_id, label in _RATE_SERIES:
+        try:
+            s = fred.get_series(series_id, observation_start=start).dropna()
+            if len(s) < 2:
+                continue
+            prev  = float(s.iloc[-2])
+            last  = float(s.iloc[-1])
+            chg_bps = round((last - prev) * 100, 1)
+            rates.append({
+                "label":      label,
+                "value":      round(last, 3),
+                "change_bps": chg_bps,
+                "change_pct": round((last / prev - 1) * 100, 3) if prev != 0 else 0.0,
+            })
+        except Exception:
+            continue
+
+    rates.sort(key=lambda x: x["change_bps"], reverse=True)
+    return rates

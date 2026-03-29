@@ -8,5 +8,3 @@ fredapi>=0.5.1
 finnhub-python>=2.4.20
 cachetools>=5.3.3
 requests>=2.31.0
-python-dotenv>=1.0.1
-httpx>=0.27.0
